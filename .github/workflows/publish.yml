@@ -1,0 +1,66 @@
+name: Publish to mod portal
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of an existing release, for example v0.0.1
+        required: true
+      dry_run:
+        description: Dry run, only show what would happen
+        type: boolean
+        default: true
+      update_details:
+        description: Also update description, tags and license of an already published mod
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # attach the zip to the release
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      DRY_RUN: ${{ inputs.dry_run || false }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet "requests>=2.32,<3"
+
+      - name: Get the mod zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=$("$RUNNER_TEMP/venv/bin/python" .github/scripts/publish.py build "$TAG" build)
+          name=$(basename "$zip")
+          # Upload exactly the file people can download from the release.
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+            echo "Using $name from the release"
+            gh release download "$TAG" --pattern "$name" --dir build --clobber
+          elif [ "$DRY_RUN" = "true" ]; then
+            echo "Would attach $name to the release"
+          else
+            echo "Attaching $name to the release"
+            gh release upload "$TAG" "$zip"
+          fi
+          unzip -l "$zip"
+          echo "ZIP=$zip" >> "$GITHUB_ENV"
+
+      - name: Publish to the mod portal
+        env:
+          FACTORIO_API_KEY: ${{ secrets.FACTORIO_API_KEY }}
+          UPDATE_DETAILS: ${{ inputs.update_details || false }}
+        run: '"$RUNNER_TEMP/venv/bin/python" .github/scripts/publish.py portal "$TAG" "$ZIP"'

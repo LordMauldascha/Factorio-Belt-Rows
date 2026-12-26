@@ -1,0 +1,15 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.0.2
+Date: 2026-12-26
+  Features:
+    - The complete row is shown at the cursor, with the width and the number of belts left.
+    - Everything built in one drag is one undo step.
+  Changes:
+    - With a width of more than 1 the belts stay in the inventory while you build.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.1
+Date: 2026-12-26
+  Features:
+    - Transport belts can be built in rows of 1 to 32 belts. The width is changed with the keys for the tile building area (+ and -).
+    - Turning while dragging leads all belts of the row around the corner.
+    - Undo and redo work on whole rows.

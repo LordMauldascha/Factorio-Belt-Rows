@@ -1,0 +1,6 @@
+Belt Rows
+https://github.com/LordMauldascha/Factorio-Belt-Rows
+
+The MIT license in LICENSE.txt does not cover Factorio artwork.
+thumbnail.png is made from graphics of the base game.
+All rights to that artwork remain with Wube Software.

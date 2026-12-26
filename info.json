@@ -1,0 +1,12 @@
+{
+  "name": "belt_rows",
+  "version": "0.0.2",
+  "title": "Belt Rows",
+  "author": "LordMauldascha",
+  "homepage": "https://github.com/LordMauldascha/Factorio-Belt-Rows",
+  "description": "Build transport belts in rows, up to 32 belts wide. Change the width with + and -, just like for concrete.",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.0"
+  ]
+}
