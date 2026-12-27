@@ -7,7 +7,7 @@
 **Build transport belts in rows, up to 32 belts wide.**
 
 ![Factorio 2.1](https://img.shields.io/badge/Factorio-2.1-orange)
-![Version 0.0.2](https://img.shields.io/badge/version-0.0.2-blue)
+![Version 0.0.3](https://img.shields.io/badge/version-0.0.3-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.txt)
 
 </div>
@@ -32,7 +32,7 @@ The keys are those of *Larger / Smaller tile building area* in the control setti
 
 Install it from the mod browser in the game, or by hand:
 
-1. Download `belt_rows_0.0.2.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Belt-Rows/releases/latest).
+1. Download `belt_rows_0.0.3.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Belt-Rows/releases/latest).
 2. Move the zip file into your Factorio `mods` folder. Do not extract it.
    - Windows: `%APPDATA%\Factorio\mods`
    - Linux: `~/.factorio/mods`

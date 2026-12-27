@@ -78,8 +78,18 @@ script.on_event(defines.events.on_pre_build, function(event)
   on_pre_build(event)
 end)
 
+-- The game plays its own sound whenever it places something from the planner.
+local placed_by_game = 0
+local on_built_entity = script.get_event_handler(defines.events.on_built_entity)
+script.on_event(defines.events.on_built_entity, function(event)
+  if holds() == "belt-rows-planner" then
+    placed_by_game = placed_by_game + 1
+  end
+  on_built_entity(event)
+end)
 -- x and y are the position of the mouse
 local function place(x, y, direction, drag, mode)
+  builder.on_tick() -- as if every click happened in a tick of its own
   moving = drag or false
   me().build_from_cursor({ position = { x, y }, direction = direction, build_mode = mode })
   moving = false
@@ -341,6 +351,21 @@ TEST.step(5, function()
   TEST.check("redo", remaining() + ghosts(), 10)
 end)
 
+-- The game must have nothing to place, or it plays the build sound for every mouse movement.
+TEST.step(1, function()
+  TEST.check("the game itself placed nothing so far", placed_by_game, 0)
+  clean()
+  give(5, 5)
+  place(0.5, 5.5, N)
+  place(0.5, 4.5, N, true)
+  place(0.5, 4.5, N, true)
+  TEST.check("no belts left: the game placed nothing", placed_by_game, 0)
+  TEST.check("no belts left: one row", count(), 5)
+end)
+
+TEST.step(2, function()
+  TEST.check("placeholders are gone", count({ name = "belt-rows-preview-transport-belt" }), 0)
+end)
 -- A normal blueprint is not touched
 TEST.step(1, function()
   clean()

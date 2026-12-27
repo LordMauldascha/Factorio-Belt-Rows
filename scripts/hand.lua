@@ -75,10 +75,15 @@ function hand.update_label(player, state)
   end
 end
 
+-- The entity that stands for the belt in the planner, see prototypes/previews.lua.
+function hand.preview_name(belt)
+  local name = "belt-rows-preview-" .. belt.name
+  return prototypes.entity[name] and name or nil
+end
+
 local function fill_planner(player, state)
   local first, last = geometry.lanes(state.width)
-  local preview = "belt-rows-preview-" .. state.belt.name
-  local name = prototypes.entity[preview] and preview or state.belt.name
+  local name = hand.preview_name(state.belt) or state.belt.name
   local entities = {}
   for lane = first, last do
     entities[#entities + 1] = {

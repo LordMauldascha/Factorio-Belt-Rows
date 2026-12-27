@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.0.3
+Date: 2026-12-27
+  Bugfixes:
+    - The build sound was played for every movement of the mouse. Now it is only played when belts are built.
+---------------------------------------------------------------------------------------------------
 Version: 0.0.2
 Date: 2026-12-26
   Features:

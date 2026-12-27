@@ -28,6 +28,9 @@ local function inspect(job, position, direction, replaceable)
       foreign = foreign or entity.direction ~= replaceable
     elseif name == job.belt.name and entity.quality.name == job.belt.quality then
       exists = true
+    elseif job.ghosts and entity.type == "transport-belt" and entity.to_be_upgraded() then
+      local target, quality = entity.get_upgrade_target()
+      exists = target.name == job.belt.name and quality.name == job.belt.quality
     end
   end
   for _, entity in pairs(surface.find_entities_filtered({ position = position, type = BELT_TYPES })) do
@@ -293,6 +296,39 @@ function builder.on_press(event)
   end
 end
 
+-- After on_pre_build the game places the planner itself, with a sound, for every movement of the
+-- mouse. It skips entities that already exist, so put them there until the next tick.
+local function add_placeholders(player, state, mouse, direction)
+  local name = hand.preview_name(state.belt)
+  if not name then
+    return
+  end
+  local middle = geometry.middle(mouse, direction, state.width)
+  local first, last = geometry.lanes(state.width)
+  storage.placeholders = storage.placeholders or {}
+  for lane = first, last do
+    storage.placeholders[#storage.placeholders + 1] = player.surface.create_entity({
+      name = name,
+      quality = state.belt.quality,
+      position = geometry.tile(middle, direction, 0, lane),
+      direction = direction,
+      force = player.force,
+      create_build_effect_smoke = false,
+    })
+  end
+end
+
+function builder.on_tick()
+  if storage.placeholders then
+    for _, entity in pairs(storage.placeholders) do
+      if entity.valid then
+        entity.destroy()
+      end
+    end
+    storage.placeholders = nil
+  end
+end
+
 function builder.on_pre_build(event)
   local player = game.get_player(event.player_index)
   if not hand.holds_planner(player) then
@@ -307,6 +343,7 @@ function builder.on_pre_build(event)
     return
   end
 
+  add_placeholders(player, state, event.position, direction)
   drop_empty_undo_steps(player, state)
   local press = state.press
   state.press = nil

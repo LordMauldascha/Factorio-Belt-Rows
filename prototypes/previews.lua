@@ -4,7 +4,7 @@
 	See LICENSE.txt in the root mod folder for licensing details.
 --]]
 -- For every transport belt an entity that looks like it, only used to show the row at the
--- cursor. It is never built.
+-- cursor. Players never get to build it.
 -- The game does not let blueprints replace belts without a modifier key, and all belts have to
 -- collide with each other. These entities are no belts and do not collide with belts, so that
 -- rows can upgrade, turn and cross them. They still turn red on buildings, trees, cliffs, rails

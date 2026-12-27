@@ -28,6 +28,7 @@ end)
 script.on_event({ "belt-rows-build", "belt-rows-build-ghost", "belt-rows-super-forced-build" }, builder.on_press)
 script.on_event(defines.events.on_pre_build, builder.on_pre_build)
 script.on_event(defines.events.on_built_entity, builder.on_built_entity)
+script.on_event(defines.events.on_tick, builder.on_tick)
 
 script.on_event(defines.events.on_player_removed, function(event)
   hand.remove_player(event.player_index)
